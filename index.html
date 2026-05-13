@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProManager - Tim & Proyek</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ph-fill ph-hexagon"></i>
+                    <span>ProManager</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="projects">
+                    <i class="ph ph-folder-open"></i>
+                    <span>Proyek</span>
+                </a>
+                <a href="#" class="nav-item" data-page="tasks">
+                    <i class="ph ph-kanban"></i>
+                    <span>Tugas</span>
+                </a>
+                <a href="#" class="nav-item" data-page="team">
+                    <i class="ph ph-users"></i>
+                    <span>Tim</span>
+                </a>
+                <a href="#" class="nav-item" data-page="time">
+                    <i class="ph ph-clock"></i>
+                    <span>Waktu</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="ph ph-chart-line-up"></i>
+                    <span>Laporan</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User Avatar" class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Ali R.</span>
+                        <span class="user-role">Project Manager</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-wrapper">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Cari proyek, tugas, atau anggota...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" aria-label="Notifikasi">
+                        <i class="ph ph-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn btn-primary" id="btn-create-task">
+                        <i class="ph ph-plus"></i> Buat Tugas
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Page Content -->
+            <div id="page-content" class="page-content">
+                <!-- Content injected by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Buat Tugas Baru</h3>
+                <button class="icon-btn close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="create-task-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="task-title">Judul Tugas</label>
+                        <input type="text" id="task-title" class="form-control" placeholder="Contoh: Desain UI/UX Halaman Login" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Prioritas</label>
+                        <select id="task-priority" class="form-control">
+                            <option value="low">Rendah</option>
+                            <option value="medium" selected>Sedang</option>
+                            <option value="high">Tinggi</option>
+                            <option value="critical">Kritis</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-assignee">Assignee (Pisahkan dengan koma)</label>
+                        <input type="text" id="task-assignee" class="form-control" placeholder="Contoh: Ali, Budi" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline close-modal" id="btn-cancel-task">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Tugas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
